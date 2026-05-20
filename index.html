@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YSIQUE Salón & Spa - Tu belleza, nuestra pasión | Lima, Perú</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --green-primary: #00C853;
+            --green-dark: #009624;
+            --green-light: #69F0AE;
+            --green-accent: #00E676;
+            --black: #1a1a1a;
+            --white: #ffffff;
+            --gray-light: #f5f5f5;
+            --gray: #e0e0e0;
+            --gray-dark: #666666;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            padding: 0 40px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            height: 65px;
+            box-shadow: 0 2px 30px rgba(0,0,0,0.12);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--green-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(0,200,83,0.4);
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--green-primary);
+            letter-spacing: -1px;
+        }
+        
+        .logo-text span {
+            color: var(--black);
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--green-primary);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--green-primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-cta {
+            background: var(--green-primary);
+            color: var(--white) !important;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 20px rgba(0,200,83,0.3);
+            transition: all 0.3s !important;
+        }
+        
+        .nav-cta:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0,200,83,0.4);
+        }
+        
+        .nav-cta::after {
+            display: none !important;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--black);
+            cursor: pointer;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-dark) 50%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 50%;
+        }
+        
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+        
+        .hero-content h1 .highlight {
+            color: var(--green-light);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-content h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            z-index: -1;
+        }
+        
+        .hero-content p {
+            font-size: 22px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: var(--white);
+            color: var(--green-primary);
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid rgba(255,255,255,0.4);
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--white);
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            transform: rotate(3deg);
+            transition: transform 0.5s;
+        }
+        
+        .hero-image img:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        
+        .hero-badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            padding: 15px 25px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* ===== PROMO BANNER ===== */
+        .promo-banner {
+            background: var(--green-primary);
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .promo-banner h2 {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+        
+        .promo-banner p {
+            font-size: 22px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+        }
+        
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .promo-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .promo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--green-primary);
+        }
+        
+        .promo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .promo-card .price-tag {
+            display: inline-block;
+            background: var(--green-primary);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .promo-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 10px;
+        }
+        
+        .promo-card p {
+            font-size: 16px;
+            color: var(--gray-dark);
+            line-height: 1.5;
+        }
+        
+        /* ===== SERVICIOS ===== */
+        .servicios {
+            padding: 100px 40px;
+            background: var(--gray-light);
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--black);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            font-size: 20px;
+            color: var(--gray-dark);
+        }
+        
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .servicio-card {
+            background: var(--white);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+        }
+        
+        .servicio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+        
+        .servicio-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .servicio-card:hover .servicio-img {
+            transform: scale(1.1);
+        }
+        
+        .servicio-info {
+            padding: 30px;
+        }
+        
+        .servicio-info h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--black);
+        }
+        
+        .servicio-info p {
+            font-size: 15px;
+            color: var(--gray-dark);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .servicio-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--green-primary);
+        }
+        
+        /* ===== EXPERIENCIA APP ===== */
+        .experiencia {
+            padding: 100px 40px;
+            background: var(--white);
+        }
+        
+        .experiencia-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .experiencia-img {
+            position: relative;
+        }
+        
+        .experiencia-img img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+        
+        .experiencia-content h2 {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--black);
+            margin-bottom: 25px;
+            line-height: 1.1;
+        }
+        
+        .experiencia-content h2 span {
+            color: var(--green-primary);
+        }
+        
+        .experiencia-content p {
+            font-size: 20px;
+            color: var(--gray-dark);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+        
+        .experiencia-features {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--green-primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            flex-shrink: 0;
+            box-shadow: 0 8px 25px rgba(0,200,83,0.3);
+        }
+        
+        .feature-text h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .feature-text p {
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+        
+        /* ===== OPINIONES ===== */
+        .opiniones {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+        }
+        
+        .opiniones .section-header h2,
+        .opiniones .section-header p {
+            color: var(--white);
+        }
+        
+        .opiniones-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .opinion-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+        }
+        
+        .opinion-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .opinion-stars {
+            color: #FFC107;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .opinion-text {
+            font-size: 17px;
+            color: var(--gray-dark);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        .opinion-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .opinion-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--green-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .opinion-name {
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .opinion-service {
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+        
+        /* ===== UBICACIÓN ===== */
+        .ubicacion {
+            padding: 100px 40px;
+            background: var(--gray-light);
+        }
+        
+        .ubicacion-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .ubicacion-info h2 {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--black);
+            margin-bottom: 30px;
+        }
+        
+        .ubicacion-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .ubicacion-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .ubicacion-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--green-primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 22px;
+            flex-shrink: 0;
+            box-shadow: 0 8px 25px rgba(0,200,83,0.3);
+        }
+        
+        .ubicacion-text h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .ubicacion-text p {
+            font-size: 16px;
+            color: var(--gray-dark);
+            line-height: 1.5;
+        }
+        
+        .ubicacion-map {
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            height: 500px;
+        }
+        
+        .ubicacion-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 80px 40px 40px;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-brand .logo-text {
+            color: var(--green-primary);
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .footer-brand p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .footer-social a:hover {
+            background: var(--green-primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-column h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--green-primary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--green-primary);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .experiencia-container,
+            .ubicacion-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .servicios-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .promo-grid,
+            .opiniones-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 48px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-content p {
+                font-size: 18px;
+            }
+            
+            .section-header h2,
+            .promo-banner h2,
+            .experiencia-content h2,
+            .ubicacion-info h2 {
+                font-size: 32px;
+            }
+            
+            .servicios-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* ===== ANIMACIONES ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--gray-light);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--green-primary);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--green-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">Y</div>
+            <div class="logo-text">YSIQUE <span>Salón & Spa</span></div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#promociones">Promociones</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="https://wa.me/51983455607" class="nav-cta" target="_blank"><i class="fab fa-whatsapp"></i> Agenda tu Cita</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Tu belleza,<br>nuestra <span class="highlight">pasión</span></h1>
+                <p>Más de dos décadas creando looks únicos en Lima. Cirugía capilar, coloración, cortes de diseño y tratamientos de spa en un ambiente de elegancia y sofisticación.</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/51983455607" class="btn-primary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Agenda tu Cita
+                    </a>
+                    <a href="#servicios" class="btn-secondary">
+                        <i class="fas fa-cut"></i> Ver Servicios
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=600&fit=crop" alt="Ysique Salón & Spa - Interior elegante">
+                <div class="hero-badge">✨ +20 Años de Experiencia</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOCIONES -->
+    <section class="promo-banner" id="promociones">
+        <h2>PROMOS YSIQUE</h2>
+        <p>Los mejores precios para lucir espectacular</p>
+        <div class="promo-grid">
+            <div class="promo-card">
+                <div class="price-tag">S/ 54</div>
+                <h3>Corte + Hidratación</h3>
+                <p>Incluye corte de diseño personalizado + tratamiento hidratante express para un cabello radiante.</p>
+            </div>
+            <div class="promo-card">
+                <div class="price-tag">S/ 81</div>
+                <h3>Coloración Completa</h3>
+                <p>Tinte profesional con productos de alta gama + hidratación post-coloración.</p>
+            </div>
+            <div class="promo-card">
+                <div class="price-tag">S/ 99</div>
+                <h3>Cirugía Capilar</h3>
+                <p>"Nutrición, Reparación e Hidratación Capilar" - El tratamiento estrella de YSIQUE.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="servicios" id="servicios">
+        <div class="section-header">
+            <h2>Nuestros Servicios</h2>
+            <p>Todo lo que necesitas para resaltar tu belleza natural</p>
+        </div>
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=400&fit=crop" alt="Corte de cabello" class="servicio-img">
+                <div class="servicio-info">
+                    <h3><i class="fas fa-cut" style="color: var(--green-primary);"></i> Cortes de Diseño</h3>
+                    <p>Cortes modernos y clásicos adaptados a tu rostro y estilo personal. Desde el Bob moderno hasta looks vanguardistas.</p>
+                    <div class="servicio-price">Desde S/ 40</div>
+                </div>
+            </div>
+            <div class="servicio-card">
+                <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&h=400&fit=crop" alt="Coloración" class="servicio-img">
+                <div class="servicio-info">
+                    <h3><i class="fas fa-palette" style="color: var(--green-primary);"></i> Coloración</h3>
+                    <p>Mechas Balayage, tintes, reflejos y técnicas de coloración avanzada con productos premium.</p>
+                    <div class="servicio-price">Desde S/ 81</div>
+                </div>
+            </div>
+            <div class="servicio-card">
+                <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&h=400&fit=crop" alt="Cirugía Capilar" class="servicio-img">
+                <div class="servicio-info">
+                    <h3><i class="fas fa-spa" style="color: var(--green-primary);"></i> Cirugía Capilar</h3>
+                    <p>Tratamiento intensivo de nutrición, reparación e hidratación capilar. Resultados visibles desde la primera sesión.</p>
+                    <div class="servicio-price">Desde S/ 99</div>
+                </div>
+            </div>
+            <div class="servicio-card">
+                <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=600&h=400&fit=crop" alt="Tratamientos Spa" class="servicio-img">
+                <div class="servicio-info">
+                    <h3><i class="fas fa-hand-sparkles" style="color: var(--green-primary);"></i> Spa & Tratamientos</h3>
+                    <p>Manicure, pedicure, tratamientos faciales y corporales en un ambiente de relax total.</p>
+                    <div class="servicio-price">Desde S/ 35</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section class="experiencia">
+        <div class="experiencia-container">
+            <div class="experiencia-img">
+                <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&h=600&fit=crop" alt="Experiencia YSIQUE">
+            </div>
+            <div class="experiencia-content">
+                <h2>Vive la experiencia <span>YSIQUE</span></h2>
+                <p>Un espacio pensado para resaltar tu belleza con estilo, sofisticación y cuidado. Porque la verdadera belleza nace de la confianza, los pequeños detalles y la atención personalizada.</p>
+                <div class="experiencia-features">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-crown"></i></div>
+                        <div class="feature-text">
+                            <h4>Estilista: Manuel Ysique</h4>
+                            <p>Más de 20 años de experiencia en diseño capilar internacional.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                        <div class="feature-text">
+                            <h4>Productos Premium</h4>
+                            <p>Utilizamos las mejores marcas del mercado para cuidar tu cabello.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                        <div class="feature-text">
+                            <h4>Atención Personalizada</h4>
+                            <p>Cada cliente recibe un diagnóstico capilar y un plan de belleza único.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPINIONES -->
+    <section class="opiniones" id="opiniones">
+        <div class="section-header">
+            <h2>Lo que dicen nuestros clientes</h2>
+            <p>Miles de personas confían en YSIQUE para su transformación</p>
+        </div>
+        <div class="opiniones-grid">
+            <div class="opinion-card">
+                <div class="opinion-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="opinion-text">"Hoy fui a hacerme unas mechas Balayage en el local del Corregidor, me encantaron, recomiendo a todas las personas que sienten algo de temor por cambiar su look. ¡Me encantó!"</p>
+                <div class="opinion-author">
+                    <div class="opinion-avatar">E</div>
+                    <div>
+                        <div class="opinion-name">Elsa M.</div>
+                        <div class="opinion-service">Mechas Balayage</div>
+                    </div>
+                </div>
+            </div>
+            <div class="opinion-card">
+                <div class="opinion-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="opinion-text">"Un cambio Moderno Bob, manteniendo siempre el largo que deseas. Gracias al equipo de YSIQUE por entender exactamente lo que quería. ¡El mejor salón de Lima!"</p>
+                <div class="opinion-author">
+                    <div class="opinion-avatar">L</div>
+                    <div>
+                        <div class="opinion-name">Luis Enrique</div>
+                        <div class="opinion-service">Corte Bob Moderno</div>
+                    </div>
+                </div>
+            </div>
+            <div class="opinion-card">
+                <div class="opinion-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="opinion-text">"La cirugía capilar de YSIQUE es increíble. Mi cabello quedó suave, brillante y completamente recuperado. El ambiente del salón es de lujo y la atención es inmejorable."</p>
+                <div class="opinion-author">
+                    <div class="opinion-avatar">A</div>
+                    <div>
+                        <div class="opinion-name">Ana R.</div>
+                        <div class="opinion-service">Cirugía Capilar</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section class="ubicacion" id="ubicacion">
+        <div class="ubicacion-container">
+            <div class="ubicacion-info">
+                <h2>Visítanos en San Borja</h2>
+                <div class="ubicacion-details">
+                    <div class="ubicacion-item">
+                        <div class="ubicacion-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="ubicacion-text">
+                            <h4>Dirección</h4>
+                            <p>Av. Javier Prado Este 3335, San Borja 15021, Lima - Perú</p>
+                        </div>
+                    </div>
+                    <div class="ubicacion-item">
+                        <div class="ubicacion-icon"><i class="fas fa-phone"></i></div>
+                        <div class="ubicacion-text">
+                            <h4>Teléfono</h4>
+                            <p>(01) 346-2028</p>
+                        </div>
+                    </div>
+                    <div class="ubicacion-item">
+                        <div class="ubicacion-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="ubicacion-text">
+                            <h4>WhatsApp</h4>
+                            <p>+51 983 455 607</p>
+                        </div>
+                    </div>
+                    <div class="ubicacion-item">
+                        <div class="ubicacion-icon"><i class="fas fa-clock"></i></div>
+                        <div class="ubicacion-text">
+                            <h4>Horario</h4>
+                            <p>Lunes a Sábado: 9:00 AM - 8:00 PM<br>Domingo: 10:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://wa.me/51983455607" class="btn-primary" target="_blank" style="background: var(--green-primary); color: var(--white);">
+                    <i class="fab fa-whatsapp"></i> Reservar Ahora
+                </a>
+            </div>
+            <div class="ubicacion-map">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.5!2d-77.005!3d-12.10!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c9!2sAv.+Javier+Prado+Este+3335%2C+San+Borja+15021!5e0!3m2!1ses!2spe!4v1"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-text">YSIQUE <span style="color: rgba(255,255,255,0.7);">Salón & Spa</span></span>
+                <p>Más de dos décadas creando looks únicos en Lima, Perú. Elegancia, sofisticación y cuidado para resaltar tu belleza natural.</p>
+                <div class="footer-social">
+                    <a href="https://www.tiktok.com/@ysiquesalonspa" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/ysiquesalonyspa" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/YsiqueS" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.facebook.com/ysiquesalonyspa" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Servicios</h4>
+                <ul>
+                    <li><a href="#servicios">Cortes de Diseño</a></li>
+                    <li><a href="#servicios">Coloración</a></li>
+                    <li><a href="#servicios">Cirugía Capilar</a></li>
+                    <li><a href="#servicios">Tratamientos Spa</a></li>
+                    <li><a href="#servicios">Manicure & Pedicure</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Sedes</h4>
+                <ul>
+                    <li><a href="#ubicacion">San Borja - Av. Javier Prado Este 3335</a></li>
+                    <li><a href="#">La Molina - Av. La Molina</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="tel:013462028">(01) 346-2028</a></li>
+                    <li><a href="https://wa.me/51983455607" target="_blank">+51 983 455 607</a></li>
+                    <li><a href="mailto:info@ysique.com">info@ysique.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 YSIQUE Salón & Spa. Todos los derechos reservados. | Av. Javier Prado Este 3335, San Borja, Lima - Perú</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        
+        // Fade in animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.servicio-card, .opinion-card, .promo-card, .feature-item, .ubicacion-item').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
